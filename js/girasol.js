@@ -4,7 +4,6 @@ class Girasol {
     this.cuerpo = document.getElementById('cuerpo');
     this.flor = document.getElementById('flor');
     this.viento = document.getElementById('viento');
-    this.cesped = document.getElementById('cesped');
     this.hojasOtono = document.getElementById('hojasOtono');
     this.isAnimating = false;
     this.isReady = false;
@@ -21,31 +20,9 @@ class Girasol {
   }
 
   init() {
-    this.crearCesped();
     this.animarEntrada();
     this.setupEventListeners();
     this.handleImageErrors();
-  }
-
-  crearCesped() {
-    const svgNS = 'http://www.w3.org/2000/svg';
-    const cantidadHierbas = 80;
-    
-    for (let i = 0; i < cantidadHierbas; i++) {
-      const hierba = document.createElementNS(svgNS, 'path');
-      const x = (i / cantidadHierbas) * 1000;
-      const altura = 20 + Math.random() * 30;
-      const curvatura = -10 + Math.random() * 20;
-      
-      hierba.setAttribute('d', `M${x},60 Q${x + curvatura},${60 - altura/2} ${x + curvatura/2},${60 - altura}`);
-      hierba.setAttribute('stroke', Math.random() > 0.5 ? '#228B22' : '#32CD32');
-      hierba.setAttribute('stroke-width', '2');
-      hierba.setAttribute('fill', 'none');
-      hierba.setAttribute('stroke-linecap', 'round');
-      hierba.classList.add('girasol__cesped-hierba');
-      
-      this.cesped.appendChild(hierba);
-    }
   }
 
   animarEntrada() {
@@ -81,11 +58,10 @@ class Girasol {
     if (this.isAnimating) return;
     this.isAnimating = true;
 
-    this.incluirCabeza(esDerecha);
+    this.inclinarCabeza(esDerecha);
     this.crearLineasViento(esDerecha);
     this.crearParticulas(esDerecha);
     this.crearHojasCayendo(esDerecha);
-    this.incluirCesped(esDerecha);
 
     setTimeout(() => this.restaurarNorma(), 3000);
   }
@@ -239,26 +215,10 @@ class Girasol {
     return this.coloresOtono[indice];
   }
 
-  incluirCesped(esDerecha) {
-    const hierbas = this.cesped.querySelectorAll('.girasol__cesped-hierba');
-    hierbas.forEach(hierba => {
-      const claseViento = esDerecha 
-        ? 'girasol__cesped-hierba--viento-derecha' 
-        : 'girasol__cesped-hierba--viento-izquierda';
-      hierba.classList.add(claseViento);
-    });
-  }
-
   restaurarNorma() {
     this.flor.classList.remove('girasol__flor--tilt-derecha');
     this.flor.classList.remove('girasol__flor--tilt-izquierda');
     this.flor.classList.add('girasol__flor--visible');
-    
-    const hierbas = this.cesped.querySelectorAll('.girasol__cesped-hierba');
-    hierbas.forEach(hierba => {
-      hierba.classList.remove('girasol__cesped-hierba--viento-derecha');
-      hierba.classList.remove('girasol__cesped-hierba--viento-izquierda');
-    });
     
     this.isAnimating = false;
   }

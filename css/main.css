@@ -8,8 +8,6 @@
   --color-cielo-bottom: #5F9EA0;
   --color-suelo-top: #8B4513;
   --color-suelo-bottom: #654321;
-  --color-cesped: #228B22;
-  --color-cesped-oscuro: #1a6b1a;
   
   --otonio-naranja: #D2691E;
   --otonio-rojo: #8B0000;
@@ -64,27 +62,6 @@ body {
 
 .girasol__suelo--visible {
   animation: girasol--suelo-entrada 0.8s ease-out forwards;
-}
-
-.girasol__cesped {
-  position: absolute;
-  bottom: 80px;
-  left: 0;
-  width: 100%;
-  height: 60px;
-}
-
-.girasol__cesped-hierba {
-  transform-origin: bottom center;
-  transition: transform 0.5s ease-in-out;
-}
-
-.girasol__cesped-hierba--viento-derecha {
-  transform: rotate(-25deg);
-}
-
-.girasol__cesped-hierba--viento-izquierda {
-  transform: rotate(25deg);
 }
 
 .girasol__cuerpo {
