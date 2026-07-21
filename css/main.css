@@ -1,0 +1,324 @@
+:root {
+  --girasol-cuerpo-height: 90vh;
+  --girasol-flor-size: 70%;
+  --girasol-flor-top: -4%;
+  --girasol-flor-left: 50%;
+  
+  --color-cielo-top: #87CEEB;
+  --color-cielo-bottom: #5F9EA0;
+  --color-suelo-top: #8B4513;
+  --color-suelo-bottom: #654321;
+  --color-cesped: #228B22;
+  --color-cesped-oscuro: #1a6b1a;
+  
+  --otonio-naranja: #D2691E;
+  --otonio-rojo: #8B0000;
+  --otonio-amarillo: #DAA520;
+  --otonio-marron: #8B4513;
+  --otonio-peru: #CD853F;
+  
+  --animacion-rotacion: 15s;
+  --animacion-otono: 3s;
+  --animacion-viento: 2s;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 100vh;
+  width: 100vw;
+  background: linear-gradient(to bottom, var(--color-cielo-top), var(--color-cielo-bottom));
+  overflow: hidden;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.girasol {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.girasol__suelo {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  background: linear-gradient(to bottom, var(--color-suelo-top), var(--color-suelo-bottom));
+  border-radius: 50% 50% 0 0;
+  z-index: 0;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  opacity: 0;
+}
+
+.girasol__suelo--visible {
+  animation: girasol--suelo-entrada 0.8s ease-out forwards;
+}
+
+.girasol__cesped {
+  position: absolute;
+  bottom: 80px;
+  left: 0;
+  width: 100%;
+  height: 60px;
+}
+
+.girasol__cesped-hierba {
+  transform-origin: bottom center;
+  transition: transform 0.5s ease-in-out;
+}
+
+.girasol__cesped-hierba--viento-derecha {
+  transform: rotate(-25deg);
+}
+
+.girasol__cesped-hierba--viento-izquierda {
+  transform: rotate(25deg);
+}
+
+.girasol__cuerpo {
+  position: relative;
+  height: var(--girasol-cuerpo-height);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  z-index: 1;
+  transform: translateY(100vh);
+  opacity: 0;
+}
+
+.girasol__cuerpo--visible {
+  animation: girasol--cuerpo-subir 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.girasol__cuerpo-imagen {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+.girasol__flor {
+  position: absolute;
+  top: var(--girasol-flor-top);
+  left: var(--girasol-flor-left);
+  transform: translateX(-50%) scale(0) rotate(-180deg);
+  width: var(--girasol-flor-size);
+  aspect-ratio: 1;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  cursor: pointer;
+  transition: filter 0.3s ease;
+}
+
+.girasol__flor--visible {
+  animation: girasol--cabeza-aparecer 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+             girasol--rotar var(--animacion-rotacion) linear infinite 0.8s;
+}
+
+.girasol__flor--tilt-derecha {
+  animation: girasol--cabeza-tilt-derecha 0.5s ease-in-out,
+             girasol--rotar 3s linear infinite;
+}
+
+.girasol__flor--tilt-izquierda {
+  animation: girasol--cabeza-tilt-izquierda 0.5s ease-in-out,
+             girasol--rotar 3s linear infinite;
+}
+
+.girasol__flor:hover {
+  filter: brightness(1.1);
+}
+
+.girasol__flor-imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.girasol__viento {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.girasol__linea-viento {
+  position: absolute;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+  border-radius: 2px;
+  opacity: 0;
+}
+
+.girasol__linea-viento--derecha {
+  animation: girasol--linea-viento-derecha var(--animacion-viento) linear forwards;
+}
+
+.girasol__linea-viento--izquierda {
+  animation: girasol--linea-viento-izquierda var(--animacion-viento) linear forwards;
+}
+
+.girasol__particula {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.girasol__particula--derecha {
+  animation: girasol--particula-derecha 2s ease-out forwards;
+}
+
+.girasol__particula--izquierda {
+  animation: girasol--particula-izquierda 2s ease-out forwards;
+}
+
+.girasol__hojas-otono {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.girasol__hoja-otono {
+  position: absolute;
+  top: -30px;
+  width: 25px;
+  height: 25px;
+  opacity: 0;
+}
+
+.girasol__hoja-otono--derecha {
+  animation: girasol--hoja-caer-derecha 3s ease-in forwards;
+}
+
+.girasol__hoja-otono--izquierda {
+  animation: girasol--hoja-caer-izquierda 3s ease-in forwards;
+}
+
+.girasol__hoja-otono svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes girasol--suelo-entrada {
+  0% { transform: scaleY(0); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes girasol--cuerpo-subir {
+  0% { transform: translateY(100vh); opacity: 0; }
+  60% { transform: translateY(-3%); opacity: 1; }
+  80% { transform: translateY(1%); }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes girasol--cabeza-aparecer {
+  0% { transform: translateX(-50%) scale(0) rotate(-180deg); opacity: 0; }
+  60% { transform: translateX(-50%) scale(1.15) rotate(15deg); opacity: 1; }
+  80% { transform: translateX(-50%) scale(0.95) rotate(-5deg); }
+  100% { transform: translateX(-50%) scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes girasol--rotar {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to { transform: translateX(-50%) rotate(360deg); }
+}
+
+@keyframes girasol--cabeza-tilt-derecha {
+  0%, 100% { transform: translateX(-50%) rotate(0deg); }
+  50% { transform: translateX(-50%) rotate(15deg); }
+}
+
+@keyframes girasol--cabeza-tilt-izquierda {
+  0%, 100% { transform: translateX(-50%) rotate(0deg); }
+  50% { transform: translateX(-50%) rotate(-15deg); }
+}
+
+@keyframes girasol--linea-viento-derecha {
+  0% { left: 100%; opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.8; }
+  100% { left: -20%; opacity: 0; }
+}
+
+@keyframes girasol--linea-viento-izquierda {
+  0% { right: 100%; left: auto; opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.8; }
+  100% { right: -20%; left: auto; opacity: 0; }
+}
+
+@keyframes girasol--particula-derecha {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-200px, var(--particula-drift-y)) scale(0.3); }
+}
+
+@keyframes girasol--particula-izquierda {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(200px, var(--particula-drift-y)) scale(0.3); }
+}
+
+@keyframes girasol--hoja-caer-derecha {
+  0% { opacity: 0; transform: translateY(0) rotate(0deg) translateX(0); }
+  10% { opacity: 1; }
+  25% { transform: translateY(25vh) rotate(-90deg) translateX(-40px); }
+  50% { transform: translateY(50vh) rotate(-180deg) translateX(40px); }
+  75% { transform: translateY(75vh) rotate(-270deg) translateX(-30px); }
+  100% { opacity: 0; transform: translateY(100vh) rotate(-360deg) translateX(20px); }
+}
+
+@keyframes girasol--hoja-caer-izquierda {
+  0% { opacity: 0; transform: translateY(0) rotate(0deg) translateX(0); }
+  10% { opacity: 1; }
+  25% { transform: translateY(25vh) rotate(90deg) translateX(40px); }
+  50% { transform: translateY(50vh) rotate(180deg) translateX(-40px); }
+  75% { transform: translateY(75vh) rotate(270deg) translateX(30px); }
+  100% { opacity: 0; transform: translateY(100vh) rotate(360deg) translateX(-20px); }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --girasol-cuerpo-height: 80vh;
+    --girasol-flor-size: 45%;
+    --girasol-flor-top: 8%;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --girasol-cuerpo-height: 70vh;
+    --girasol-flor-size: 50%;
+    --girasol-flor-top: 10%;
+  }
+  
+  .girasol__hoja-otono {
+    width: 18px;
+    height: 18px;
+  }
+}
