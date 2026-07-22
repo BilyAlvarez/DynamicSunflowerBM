@@ -134,14 +134,15 @@ class Girasol {
   crearHojasCayendo(esDerecha) {
     const cantidadHojas = 15;
     for (let i = 0; i < cantidadHojas; i++) {
-      setTimeout(() => this.crearHoja(esDerecha), i * 120);
+      setTimeout(() => this.crearHoja(), i * 120);
     }
   }
 
-  crearHoja(esDerecha) {
+  crearHoja() {
     const contenedor = document.createElement('div');
     contenedor.className = 'girasol__hoja-otono';
     
+    const esDerecha = Math.random() > 0.5;
     const claseCaida = esDerecha 
       ? 'girasol__hoja-otono--derecha' 
       : 'girasol__hoja-otono--izquierda';
