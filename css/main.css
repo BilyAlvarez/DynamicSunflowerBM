@@ -108,10 +108,12 @@ body {
 }
 
 .girasol__flor--tilt-derecha {
+  opacity: 1;
   animation: girasol--rotar 2s linear infinite;
 }
 
 .girasol__flor--tilt-izquierda {
+  opacity: 1;
   animation: girasol--rotar-reversa 2s linear infinite;
 }
 
@@ -231,27 +233,27 @@ body {
 }
 
 @keyframes girasol--linea-viento-derecha {
-  0% { left: 100%; opacity: 0; }
+  0% { left: 55%; opacity: 0; }
   10% { opacity: 0.8; }
   90% { opacity: 0.8; }
-  100% { left: -20%; opacity: 0; }
+  100% { left: 85%; opacity: 0; }
 }
 
 @keyframes girasol--linea-viento-izquierda {
-  0% { right: 100%; left: auto; opacity: 0; }
+  0% { left: 45%; opacity: 0; }
   10% { opacity: 0.8; }
   90% { opacity: 0.8; }
-  100% { right: -20%; left: auto; opacity: 0; }
+  100% { left: 15%; opacity: 0; }
 }
 
 @keyframes girasol--particula-derecha {
   0% { opacity: 1; transform: translate(0, 0) scale(1); }
-  100% { opacity: 0; transform: translate(-200px, var(--particula-drift-y)) scale(0.3); }
+  100% { opacity: 0; transform: translate(80px, var(--particula-drift-y)) scale(0.3); }
 }
 
 @keyframes girasol--particula-izquierda {
   0% { opacity: 1; transform: translate(0, 0) scale(1); }
-  100% { opacity: 0; transform: translate(200px, var(--particula-drift-y)) scale(0.3); }
+  100% { opacity: 0; transform: translate(-80px, var(--particula-drift-y)) scale(0.3); }
 }
 
 @keyframes girasol--hoja-caer-derecha {
