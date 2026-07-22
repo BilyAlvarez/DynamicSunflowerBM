@@ -108,13 +108,11 @@ body {
 }
 
 .girasol__flor--tilt-derecha {
-  animation: girasol--cabeza-tilt-derecha 0.5s ease-in-out,
-             girasol--rotar 3s linear infinite;
+  animation: girasol--rotar 2s linear infinite;
 }
 
 .girasol__flor--tilt-izquierda {
-  animation: girasol--cabeza-tilt-izquierda 0.5s ease-in-out,
-             girasol--rotar 3s linear infinite;
+  animation: girasol--rotar-reversa 2s linear infinite;
 }
 
 .girasol__flor:hover {
@@ -227,14 +225,9 @@ body {
   to { transform: translateX(-50%) rotate(360deg); }
 }
 
-@keyframes girasol--cabeza-tilt-derecha {
-  0%, 100% { transform: translateX(-50%) rotate(0deg); }
-  50% { transform: translateX(-50%) rotate(15deg); }
-}
-
-@keyframes girasol--cabeza-tilt-izquierda {
-  0%, 100% { transform: translateX(-50%) rotate(0deg); }
-  50% { transform: translateX(-50%) rotate(-15deg); }
+@keyframes girasol--rotar-reversa {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to { transform: translateX(-50%) rotate(-360deg); }
 }
 
 @keyframes girasol--linea-viento-derecha {
