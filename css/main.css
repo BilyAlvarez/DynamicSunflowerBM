@@ -259,19 +259,19 @@ body {
 @keyframes girasol--hoja-caer-derecha {
   0% { opacity: 0; transform: translateY(0) rotate(0deg) translateX(0); }
   10% { opacity: 1; }
-  25% { transform: translateY(25vh) rotate(-90deg) translateX(-40px); }
-  50% { transform: translateY(50vh) rotate(-180deg) translateX(40px); }
-  75% { transform: translateY(75vh) rotate(-270deg) translateX(-30px); }
-  100% { opacity: 0; transform: translateY(100vh) rotate(-360deg) translateX(20px); }
+  25% { transform: translateY(25vh) rotate(-90deg) translateX(15px); }
+  50% { transform: translateY(50vh) rotate(-180deg) translateX(30px); }
+  75% { transform: translateY(75vh) rotate(-270deg) translateX(20px); }
+  100% { opacity: 0; transform: translateY(100vh) rotate(-360deg) translateX(40px); }
 }
 
 @keyframes girasol--hoja-caer-izquierda {
   0% { opacity: 0; transform: translateY(0) rotate(0deg) translateX(0); }
   10% { opacity: 1; }
-  25% { transform: translateY(25vh) rotate(90deg) translateX(40px); }
-  50% { transform: translateY(50vh) rotate(180deg) translateX(-40px); }
-  75% { transform: translateY(75vh) rotate(270deg) translateX(30px); }
-  100% { opacity: 0; transform: translateY(100vh) rotate(360deg) translateX(-20px); }
+  25% { transform: translateY(25vh) rotate(90deg) translateX(-15px); }
+  50% { transform: translateY(50vh) rotate(180deg) translateX(-30px); }
+  75% { transform: translateY(75vh) rotate(270deg) translateX(-20px); }
+  100% { opacity: 0; transform: translateY(100vh) rotate(360deg) translateX(-40px); }
 }
 
 @media (max-width: 768px) {
