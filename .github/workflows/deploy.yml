@@ -1,3 +1,4 @@
+# Publica el sitio en GitHub Pages en cada push a main (sitio estático, sin build).
 name: Deploy to GitHub Pages
 
 on:

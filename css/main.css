@@ -1,296 +1,363 @@
+/* ==========================================================================
+   Girasol Dinámico · estilos
+   --------------------------------------------------------------------------
+   1. Variables y tamaños
+   2. Base
+   3. Escena: cielo, sol, nubes y suelo
+   4. Planta y cabeza
+   5. Capa de efectos (viento, partículas, hojas)
+   6. Pista de uso
+   7. Animaciones
+   8. Movimiento reducido
+
+   Medidas tomadas de las imágenes (500 × 500 px, fondo transparente):
+   - girasol-completo.png   cabeza centrada en (249.5, 161), 219 px de diámetro;
+                            base del tallo en y = 467 (93.4 %).
+   - cabeza-de-girasol.png  flor centrada en (249.5, 241), 331 px de diámetro.
+   La cabeza que gira se dimensiona y coloca en porcentajes de la planta para
+   cubrir la cabeza fija con un pequeño margen en cualquier tamaño de pantalla.
+   ========================================================================== */
+
+
+/* 1. Variables y tamaños
+   ========================================================================== */
+
 :root {
-  --girasol-cuerpo-height: 90vh;
-  --girasol-flor-size: 70%;
-  --girasol-flor-top: -4%;
-  --girasol-flor-left: 50%;
-  
-  --color-cielo-top: #87CEEB;
-  --color-cielo-bottom: #5F9EA0;
-  --color-suelo-top: #8B4513;
-  --color-suelo-bottom: #654321;
-  
-  --otonio-naranja: #D2691E;
-  --otonio-rojo: #8B0000;
-  --otonio-amarillo: #DAA520;
-  --otonio-marron: #8B4513;
-  --otonio-peru: #CD853F;
-  
-  --animacion-rotacion: 15s;
-  --animacion-otono: 3s;
-  --animacion-viento: 2s;
+  --cielo-arriba: #8fd3f4;
+  --cielo-abajo: #d9f1ff;
+  --suelo-claro: #8bc34a;
+  --suelo-oscuro: #5d8f2c;
+  --tierra: #6d4c2f;
+  --sol: #ffe07a;
+  --texto: #20343f;
+
+  /* Lado de la planta (caja cuadrada). El dibujo ocupa el 59 % del ancho de
+     la imagen, así que en vertical la caja puede superar el ancho de la
+     pantalla sin cortar el girasol. */
+  --planta: min(135vw, 72vh, 860px);
+  --suelo: clamp(56px, 13vh, 170px);
+  --seguro-abajo: env(safe-area-inset-bottom, 0px);
 }
 
-* {
+/* dvh: altura visible real en móviles (sin saltos al mostrarse la barra del navegador). */
+@supports (height: 100dvh) {
+  :root {
+    --planta: min(135vw, 72dvh, 860px);
+    --suelo: clamp(56px, 13dvh, 170px);
+  }
+}
+
+/* Móvil en horizontal: más planta y menos suelo. */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --planta: min(80vw, 82vh);
+    --suelo: clamp(40px, 12vh, 80px);
+  }
+
+  @supports (height: 100dvh) {
+    :root {
+      --planta: min(80vw, 82dvh);
+      --suelo: clamp(40px, 12dvh, 80px);
+    }
+  }
+}
+
+
+/* 2. Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
 }
 
 body {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  min-height: 100vh;
-  width: 100vw;
-  background: linear-gradient(to bottom, var(--color-cielo-top), var(--color-cielo-bottom));
   overflow: hidden;
-  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--cielo-abajo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.girasol {
-  position: relative;
-  width: 100vw;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
+img {
+  display: block;
+  max-width: none;
+  -webkit-user-drag: none;
 }
 
-.girasol__suelo {
+
+/* 3. Escena: cielo, sol, nubes y suelo
+   ========================================================================== */
+
+.escena {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.cielo {
   position: absolute;
-  bottom: 0;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(to bottom, var(--cielo-arriba), var(--cielo-abajo) 75%);
+}
+
+.sol {
+  position: absolute;
+  top: clamp(16px, 7vh, 80px);
+  right: clamp(16px, 8vw, 120px);
+  width: clamp(56px, 12vmin, 150px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6c9 0 35%, var(--sol) 60%, rgba(255, 224, 122, 0) 72%);
+  filter: drop-shadow(0 0 30px rgba(255, 214, 90, 0.7));
+  opacity: 0;
+  animation: aparecer 1.2s ease-out 0.2s forwards;
+}
+
+/* Cada nube define su ancho, duración y retraso con variables. */
+.nube {
+  position: absolute;
   left: 0;
-  width: 100%;
-  height: 120px;
-  background: linear-gradient(to bottom, var(--color-suelo-top), var(--color-suelo-bottom));
-  border-radius: 50% 50% 0 0;
+  width: var(--ancho);
+  height: calc(var(--ancho) * 0.32);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  animation: nube-cruzar var(--tiempo) linear infinite;
+  animation-delay: var(--retraso);
+  will-change: transform;
+}
+
+.nube::before,
+.nube::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.nube::before { width: 50%; aspect-ratio: 1; left: 14%; bottom: 30%; }
+.nube::after  { width: 36%; aspect-ratio: 1; right: 16%; bottom: 36%; }
+
+.nube--1 { --ancho: clamp(90px, 22vmin, 260px); --tiempo: 70s;  --retraso: -20s; top: 12%; opacity: 0.9; }
+.nube--2 { --ancho: clamp(70px, 16vmin, 190px); --tiempo: 95s;  --retraso: -60s; top: 24%; opacity: 0.7; }
+.nube--3 { --ancho: clamp(60px, 13vmin, 150px); --tiempo: 120s; --retraso: -5s;  top: 6%;  opacity: 0.6; }
+
+.suelo {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: 0;
   z-index: 0;
+  height: calc(var(--suelo) + var(--seguro-abajo));
+  border-radius: 50% 50% 0 0 / 38% 38% 0 0;
+  background: linear-gradient(to bottom, var(--suelo-claro), var(--suelo-oscuro) 55%, var(--tierra));
+  box-shadow: inset 0 6px 0 rgba(255, 255, 255, 0.18);
   transform: scaleY(0);
   transform-origin: bottom;
-  opacity: 0;
+  animation: suelo-crecer 0.8s ease-out forwards;
 }
 
-.girasol__suelo--visible {
-  animation: girasol--suelo-entrada 0.8s ease-out forwards;
-}
 
-.girasol__cuerpo {
-  position: relative;
-  height: var(--girasol-cuerpo-height);
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
+/* 4. Planta y cabeza
+   ========================================================================== */
+
+/* Contenedor que se mece con el viento: gira desde la base del tallo. */
+.planta {
+  position: absolute;
   z-index: 1;
-  transform: translateY(100vh);
-  opacity: 0;
+  left: 50%;
+  width: var(--planta);
+  height: var(--planta);
+  margin-left: calc(var(--planta) / -2);
+  /* La base del tallo (93.4 % de la imagen) queda enterrada en el suelo. */
+  bottom: calc(var(--suelo) * 0.55 + var(--seguro-abajo) - var(--planta) * 0.066);
+  transform-origin: 50% 93.4%;
+  will-change: transform;
 }
 
-.girasol__cuerpo--visible {
-  animation: girasol--cuerpo-subir 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-.girasol__cuerpo-imagen {
+/* Capa interior para la animación de entrada (no interfiere con el vaivén). */
+.planta__cuerpo {
+  position: relative;
+  width: 100%;
   height: 100%;
-  width: auto;
-  object-fit: contain;
-  object-position: bottom center;
+  transform: translateY(110%);
+  animation: planta-subir 1s cubic-bezier(0.34, 1.4, 0.64, 1) 0.45s forwards;
 }
 
-.girasol__flor {
+.planta__imagen {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Caja de la cabeza: 68.9 % de la planta, desplazada para que su flor
+   coincida con la del tallo. El giro continuo lo aplica girasol.js. */
+.cabeza {
   position: absolute;
-  top: var(--girasol-flor-top);
-  left: var(--girasol-flor-left);
-  transform: translateX(-50%) scale(0) rotate(-180deg);
-  width: var(--girasol-flor-size);
+  left: 15.5%;
+  top: -1%;
+  width: 68.9%;
   aspect-ratio: 1;
-  z-index: 2;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  opacity: 0;
-  cursor: pointer;
-  transition: filter 0.3s ease;
+  transform: scale(0) rotate(-180deg);
+  transform-origin: 49.9% 48.2%;
+  animation: cabeza-aparecer 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 1.3s forwards;
 }
 
-.girasol__flor--visible {
-  animation: girasol--cabeza-aparecer 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
-             girasol--rotar var(--animacion-rotacion) linear infinite 0.8s;
-}
-
-.girasol__flor--tilt-derecha {
-  opacity: 1;
-  animation: girasol--rotar 2s linear infinite;
-}
-
-.girasol__flor--tilt-izquierda {
-  opacity: 1;
-  animation: girasol--rotar-reversa 2s linear infinite;
-}
-
-.girasol__flor:hover {
-  filter: brightness(1.1);
-}
-
-.girasol__flor-imagen {
+.cabeza__imagen {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-}
-
-.girasol__viento {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  transform-origin: 49.9% 48.2%;
   pointer-events: none;
-  z-index: 5;
+  will-change: transform;
+}
+
+
+/* 5. Capa de efectos (los elementos se crean y animan desde girasol.js)
+   ========================================================================== */
+
+.efectos {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
   overflow: hidden;
+  pointer-events: none;
 }
 
-.girasol__linea-viento {
+.linea-viento {
   position: absolute;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
-  border-radius: 2px;
-  opacity: 0;
+  left: 0;
+  height: clamp(1.5px, 0.35vmin, 3px);
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  will-change: transform, opacity;
 }
 
-.girasol__linea-viento--derecha {
-  animation: girasol--linea-viento-derecha var(--animacion-viento) linear forwards;
-}
-
-.girasol__linea-viento--izquierda {
-  animation: girasol--linea-viento-izquierda var(--animacion-viento) linear forwards;
-}
-
-.girasol__particula {
+.particula {
   position: absolute;
-  width: 4px;
-  height: 4px;
+  left: 0;
   border-radius: 50%;
-  opacity: 0;
+  will-change: transform, opacity;
 }
 
-.girasol__particula--derecha {
-  animation: girasol--particula-derecha 2s ease-out forwards;
-}
-
-.girasol__particula--izquierda {
-  animation: girasol--particula-izquierda 2s ease-out forwards;
-}
-
-.girasol__hojas-otono {
+.hoja {
   position: absolute;
-  top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 10;
-  overflow: hidden;
+  top: 0;
+  width: clamp(14px, 3.2vmin, 30px);
+  height: clamp(14px, 3.2vmin, 30px);
+  will-change: transform, opacity;
 }
 
-.girasol__hoja-otono {
+.hoja svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+
+/* 6. Pista de uso (se oculta tras la primera ráfaga)
+   ========================================================================== */
+
+.pista {
   position: absolute;
-  top: -30px;
-  width: 25px;
-  height: 25px;
+  z-index: 4;
+  left: 50%;
+  bottom: calc(var(--seguro-abajo) + clamp(10px, 2.5vh, 24px));
+  max-width: calc(100% - 32px);
+  padding: 0.5em 1em;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-size: clamp(12px, 1.6vmin + 6px, 16px);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: translateX(-50%);
   opacity: 0;
+  animation: aparecer 0.6s ease-out 2.2s forwards;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
 }
 
-.girasol__hoja-otono--derecha {
-  animation: girasol--hoja-caer-derecha 3s ease-in forwards;
+.pista--oculta {
+  opacity: 0 !important;
+  animation: none;
 }
 
-.girasol__hoja-otono--izquierda {
-  animation: girasol--hoja-caer-izquierda 3s ease-in forwards;
+/* La ayuda de teclado solo se muestra con ratón (equipos de escritorio). */
+.pista__teclas {
+  display: none;
 }
 
-.girasol__hoja-otono svg {
-  width: 100%;
-  height: 100%;
-}
-
-@keyframes girasol--suelo-entrada {
-  0% { transform: scaleY(0); opacity: 0; }
-  50% { opacity: 1; }
-  100% { transform: scaleY(1); opacity: 1; }
-}
-
-@keyframes girasol--cuerpo-subir {
-  0% { transform: translateY(100vh); opacity: 0; }
-  60% { transform: translateY(-3%); opacity: 1; }
-  80% { transform: translateY(1%); }
-  100% { transform: translateY(0); opacity: 1; }
-}
-
-@keyframes girasol--cabeza-aparecer {
-  0% { transform: translateX(-50%) scale(0) rotate(-180deg); opacity: 0; }
-  60% { transform: translateX(-50%) scale(1.15) rotate(15deg); opacity: 1; }
-  80% { transform: translateX(-50%) scale(0.95) rotate(-5deg); }
-  100% { transform: translateX(-50%) scale(1) rotate(0deg); opacity: 1; }
-}
-
-@keyframes girasol--rotar {
-  from { transform: translateX(-50%) rotate(0deg); }
-  to { transform: translateX(-50%) rotate(360deg); }
-}
-
-@keyframes girasol--rotar-reversa {
-  from { transform: translateX(-50%) rotate(0deg); }
-  to { transform: translateX(-50%) rotate(-360deg); }
-}
-
-@keyframes girasol--linea-viento-derecha {
-  0% { left: 55%; opacity: 0; }
-  10% { opacity: 0.8; }
-  90% { opacity: 0.8; }
-  100% { left: 85%; opacity: 0; }
-}
-
-@keyframes girasol--linea-viento-izquierda {
-  0% { left: 45%; opacity: 0; }
-  10% { opacity: 0.8; }
-  90% { opacity: 0.8; }
-  100% { left: 15%; opacity: 0; }
-}
-
-@keyframes girasol--particula-derecha {
-  0% { opacity: 1; transform: translate(0, 0) scale(1); }
-  100% { opacity: 0; transform: translate(80px, var(--particula-drift-y)) scale(0.3); }
-}
-
-@keyframes girasol--particula-izquierda {
-  0% { opacity: 1; transform: translate(0, 0) scale(1); }
-  100% { opacity: 0; transform: translate(-80px, var(--particula-drift-y)) scale(0.3); }
-}
-
-@keyframes girasol--hoja-caer-derecha {
-  0% { opacity: 0; transform: translateY(0) rotate(0deg) translateX(0); }
-  10% { opacity: 1; }
-  25% { transform: translateY(25vh) rotate(-90deg) translateX(15px); }
-  50% { transform: translateY(50vh) rotate(-180deg) translateX(30px); }
-  75% { transform: translateY(75vh) rotate(-270deg) translateX(20px); }
-  100% { opacity: 0; transform: translateY(100vh) rotate(-360deg) translateX(40px); }
-}
-
-@keyframes girasol--hoja-caer-izquierda {
-  0% { opacity: 0; transform: translateY(0) rotate(0deg) translateX(0); }
-  10% { opacity: 1; }
-  25% { transform: translateY(25vh) rotate(90deg) translateX(-15px); }
-  50% { transform: translateY(50vh) rotate(180deg) translateX(-30px); }
-  75% { transform: translateY(75vh) rotate(270deg) translateX(-20px); }
-  100% { opacity: 0; transform: translateY(100vh) rotate(360deg) translateX(-40px); }
-}
-
-@media (max-width: 768px) {
-  :root {
-    --girasol-cuerpo-height: 80vh;
-    --girasol-flor-size: 45%;
-    --girasol-flor-top: 8%;
+@media (hover: hover) and (pointer: fine) {
+  .pista__teclas {
+    display: inline;
   }
 }
 
-@media (max-width: 480px) {
-  :root {
-    --girasol-cuerpo-height: 70vh;
-    --girasol-flor-size: 50%;
-    --girasol-flor-top: 10%;
+
+/* 7. Animaciones
+   ========================================================================== */
+
+@keyframes aparecer {
+  to { opacity: 1; }
+}
+
+@keyframes suelo-crecer {
+  to { transform: scaleY(1); }
+}
+
+@keyframes planta-subir {
+  0%   { transform: translateY(110%); }
+  70%  { transform: translateY(-2%); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes cabeza-aparecer {
+  0%   { transform: scale(0) rotate(-180deg); }
+  65%  { transform: scale(1.12) rotate(12deg); }
+  85%  { transform: scale(0.96) rotate(-4deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes nube-cruzar {
+  from { transform: translateX(calc(-1 * var(--ancho) - 10vw)); }
+  to   { transform: translateX(110vw); }
+}
+
+
+/* 8. Movimiento reducido
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .nube {
+    animation-duration: calc(var(--tiempo) * 3);
   }
-  
-  .girasol__hoja-otono {
-    width: 18px;
-    height: 18px;
+
+  .planta__cuerpo,
+  .cabeza,
+  .suelo {
+    animation-duration: 0.01s;
+    animation-delay: 0s;
+  }
+
+  .pista {
+    animation-delay: 0.3s;
   }
 }
