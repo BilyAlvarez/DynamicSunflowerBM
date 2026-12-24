@@ -1,9 +1,14 @@
-# Publica el sitio en GitHub Pages en cada push a main (sitio estático, sin build).
-name: Deploy to GitHub Pages
+name: Pages
 
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '**.md'
+      - '.editorconfig'
+      - '.gitattributes'
+      - '.gitignore'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,24 +17,43 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
+    name: Preparar el sitio
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+
+      - uses: actions/configure-pages@v5
+
+      - name: Copiar archivos del sitio
+        run: |
+          mkdir -p _site
+          cp -r index.html css js img _site/
+          touch _site/.nojekyll
+
+      - name: Comprobar enlaces locales
+        run: |
+          cd _site
+          faltan=0
+          for ruta in $(grep -oE '(src|href|content)="[^"#:]+\.(css|js|png|jpg|svg|ico)"' index.html | sed -E 's/^[a-z]+="//; s/"$//'); do
+            if [ ! -f "$ruta" ]; then echo "Falta: $ruta"; faltan=1; fi
+          done
+          exit $faltan
+
+      - uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: _site
+
   deploy:
+    name: Publicar
     needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v4

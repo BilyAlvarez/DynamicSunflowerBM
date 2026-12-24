@@ -1,23 +1,9 @@
-/**
- * Girasol Dinámico
- *
- * Toca un lado de la pantalla (o usa las flechas ← →) y sopla una brisa de
- * otoño hacia ese lado: la planta se mece, la cabeza acelera su giro en el
- * sentido del viento y aparecen líneas de viento, partículas y hojas.
- *
- * La entrada de la escena es CSS (css/main.css). Este archivo controla el giro
- * de la cabeza y los efectos, todos con la Web Animations API.
- */
 (() => {
   'use strict';
-
-  /* Configuración
-     ======================================================================== */
 
   const COLORES_HOJA = ['#D2691E', '#B22222', '#DAA520', '#8B4513', '#CD853F', '#E07B39'];
   const COLORES_PARTICULA = ['#FFFFFF', '#F5F5DC', '#FAEBD7', '#FFE4C4'];
 
-  /** Formas de hoja en un lienzo de 30 × 30: almendra, arce, redonda, alargada y estrella. */
   const FORMAS_HOJA = [
     'M15,2 Q25,8 28,15 Q25,22 15,28 Q5,22 2,15 Q5,8 15,2 Z',
     'M15,2 L18,10 L28,8 L20,14 L28,22 L18,18 L15,28 L12,18 L2,22 L10,14 L2,8 L12,10 Z',
@@ -26,19 +12,13 @@
     'M15,2 L17,11 L26,11 L19,17 L21,26 L15,21 L9,26 L11,17 L4,11 L13,11 Z'
   ];
 
-  const VUELTA_NORMAL_MS = 20000;   // duración de una vuelta de la cabeza en reposo
-  const ESPERA_RAFAGA_MS = 350;     // tiempo mínimo entre ráfagas
-  const MAX_EFECTOS = 160;          // tope de elementos animados a la vez
-
-  /* Utilidades
-     ======================================================================== */
+  const VUELTA_NORMAL_MS = 20000;
+  const ESPERA_RAFAGA_MS = 350;
+  const MAX_EFECTOS = 160;
 
   const azar = (min, max) => min + Math.random() * (max - min);
   const elegir = (lista) => lista[Math.floor(Math.random() * lista.length)];
   const suavizar = (p) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
-
-  /* Escena
-     ======================================================================== */
 
   class Girasol {
     constructor() {
@@ -54,7 +34,6 @@
       this.rampa = 0;
       this.temporizadorCalma = 0;
 
-      // Giro continuo de la cabeza; su velocidad y sentido se cambian con playbackRate.
       this.giro = this.cabeza.animate(
         [{ transform: 'rotate(0turn)' }, { transform: 'rotate(1turn)' }],
         { duration: VUELTA_NORMAL_MS, iterations: Infinity }
@@ -69,7 +48,6 @@
       return this.movimientoReducido.matches;
     }
 
-    /** Espera a que termine la entrada de la cabeza para empezar a girar y aceptar viento. */
     entrar() {
       const empezar = () => {
         if (this.listo) return;
@@ -77,10 +55,9 @@
         this.giro.play();
       };
       this.cabeza.parentElement.addEventListener('animationend', empezar, { once: true });
-      setTimeout(empezar, this.reducido ? 200 : 2400); // por si la animación no llega a dispararse
+      setTimeout(empezar, this.reducido ? 200 : 2400);
     }
 
-    /** Toque o clic, teclado y cambio de pestaña. */
     escuchar() {
       this.escena.addEventListener('pointerdown', (e) => {
         if (e.button > 0) return;
@@ -95,17 +72,11 @@
         e.preventDefault();
       });
 
-      // Con la pestaña oculta se descartan los efectos pendientes para que no se acumulen.
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) this.efectos.replaceChildren();
       });
     }
 
-    /**
-     * Lanza una ráfaga de viento.
-     * @param {1|-1} direccion  1 hacia la derecha, -1 hacia la izquierda.
-     * @param {number} [alturaToque]  Coordenada Y del toque, para centrar las líneas de viento.
-     */
     rafaga(direccion, alturaToque) {
       const ahora = performance.now();
       if (!this.listo || ahora - this.ultimaRafaga < ESPERA_RAFAGA_MS) return;
@@ -119,10 +90,6 @@
       this.hojas();
     }
 
-    /* Planta y cabeza
-       ---------------------------------------------------------------------- */
-
-    /** Vaivén amortiguado desde la base del tallo. */
     mecerPlanta(direccion) {
       const grados = this.reducido ? 1.5 : 5;
       this.planta.animate(
@@ -137,7 +104,6 @@
       );
     }
 
-    /** Acelera el giro en el sentido del viento y después lo devuelve a su ritmo normal. */
     acelerarCabeza(direccion) {
       const pico = (this.reducido ? 3 : 9) * direccion;
       clearTimeout(this.temporizadorCalma);
@@ -145,7 +111,6 @@
       this.temporizadorCalma = setTimeout(() => this.cambiarVelocidad(1, 1800), 1300);
     }
 
-    /** Interpola playbackRate cuadro a cuadro; un valor negativo invierte el sentido. */
     cambiarVelocidad(destino, duracion) {
       cancelAnimationFrame(this.rampa);
       const inicio = performance.now();
@@ -158,10 +123,6 @@
       this.rampa = requestAnimationFrame(paso);
     }
 
-    /* Efectos
-       ---------------------------------------------------------------------- */
-
-    /** Añade un elemento a la capa de efectos, lo anima y lo retira al terminar. */
     animarEfecto(elemento, keyframes, opciones) {
       if (this.efectos.childElementCount >= MAX_EFECTOS) return;
       this.efectos.appendChild(elemento);
@@ -170,7 +131,6 @@
       animacion.oncancel = () => elemento.remove();
     }
 
-    /** Líneas que salen del centro hacia el lado tocado, a la altura del toque. */
     lineasViento(direccion, alturaToque) {
       const ancho = window.innerWidth;
       const alto = window.innerHeight;
@@ -197,7 +157,6 @@
       }
     }
 
-    /** Partículas de polvo arrastradas en el lado del viento; su tamaño escala con la pantalla. */
     particulas(direccion) {
       const ancho = window.innerWidth;
       const alto = window.innerHeight;
@@ -222,7 +181,6 @@
       }
     }
 
-    /** Hojas que caen por ambos lados con vaivén lateral, deriva y giro aleatorios. */
     hojas() {
       const ancho = window.innerWidth;
       const alto = window.innerHeight;
@@ -241,7 +199,6 @@
         const giros = azar(0.6, 1.4) * 360 * sentido;
         const caida = alto + 60;
 
-        // Cinco puntos de la trayectoria: aparece, cae oscilando y se desvanece al final.
         const keyframes = [0, 0.25, 0.5, 0.75, 1].map((t) => ({
           offset: t,
           opacity: t === 0 || t === 1 ? 0 : 1,
@@ -258,7 +215,6 @@
       }
     }
 
-    /** SVG de una hoja con forma y color aleatorios. */
     crearHojaSVG() {
       const ns = 'http://www.w3.org/2000/svg';
       const svg = document.createElementNS(ns, 'svg');
@@ -270,9 +226,6 @@
       return svg;
     }
   }
-
-  /* Inicio
-     ======================================================================== */
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => new Girasol());

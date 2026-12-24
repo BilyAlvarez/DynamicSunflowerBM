@@ -1,5 +1,10 @@
 # Cambios
 
+## 2.0.1 · 2026-12-24
+
+- Workflow de GitHub Pages renovado: publica solo los archivos del sitio, comprueba los enlaces locales, admite ejecución manual, no despliega por cambios solo de documentación y cancela despliegues en cola.
+- Código sin comentarios; la explicación de medidas, tamaños y estructura pasa al README.
+
 ## 2.0.0 · 2026-12-24
 
 Reescritura completa con diseño responsive.

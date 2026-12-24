@@ -17,7 +17,6 @@
 </head>
 <body>
   <main class="escena" id="escena" aria-label="Girasol animado. Toca a la izquierda o a la derecha para que sople el viento.">
-    <!-- Fondo: cielo, sol y nubes -->
     <div class="cielo" aria-hidden="true">
       <div class="sol"></div>
       <div class="nube nube--1"></div>
@@ -25,11 +24,8 @@
       <div class="nube nube--3"></div>
     </div>
 
-    <!-- Suelo -->
     <div class="suelo" aria-hidden="true"></div>
 
-    <!-- Planta: la capa exterior se mece con el viento; la interior hace la entrada.
-         La cabeza se superpone a la del tallo y gira (ver js/girasol.js). -->
     <div class="planta" id="planta">
       <div class="planta__cuerpo">
         <img class="planta__imagen" src="img/girasol-completo.png" alt="Girasol con tallo y hojas" width="500" height="500" draggable="false">
@@ -39,10 +35,8 @@
       </div>
     </div>
 
-    <!-- Capa de efectos: líneas de viento, partículas y hojas -->
     <div class="efectos" id="efectos" aria-hidden="true"></div>
 
-    <!-- Pista de uso: se oculta tras la primera ráfaga -->
     <p class="pista" id="pista">
       Toca a un lado para que sople el viento<span class="pista__teclas"> · o usa ← →</span>
     </p>
