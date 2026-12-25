@@ -21,33 +21,33 @@ concurrency:
 
 jobs:
   build:
-    name: Preparar el sitio
+    name: Build site
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
       - uses: actions/configure-pages@v6
 
-      - name: Copiar archivos del sitio
+      - name: Copy site files
         run: |
           mkdir -p _site
           cp -r index.html css js img _site/
 
-      - name: Comprobar enlaces locales
+      - name: Check local links
         run: |
           cd _site
-          faltan=0
-          for ruta in $(grep -oE '(src|href|content)="[^"#:]+\.(css|js|png|jpg|svg|ico)"' index.html | sed -E 's/^[a-z]+="//; s/"$//'); do
-            if [ ! -f "$ruta" ]; then echo "Falta: $ruta"; faltan=1; fi
+          missing=0
+          for file in $(grep -oE '(src|href|content)="[^"#:]+\.(css|js|png|jpg|svg|ico)"' index.html | sed -E 's/^[a-z]+="//; s/"$//'); do
+            if [ ! -f "$file" ]; then echo "Missing: $file"; missing=1; fi
           done
-          exit $faltan
+          exit $missing
 
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
   deploy:
-    name: Publicar
+    name: Deploy
     needs: build
     runs-on: ubuntu-latest
     environment:

@@ -1,44 +1,50 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Girasol animado: toca a un lado de la pantalla y sopla una brisa de otoño.">
+  <meta name="description" content="Animated sunflower: tap one side of the screen to blow an autumn breeze.">
   <meta name="theme-color" content="#8fd3f4">
-  <meta property="og:title" content="Girasol Dinámico">
-  <meta property="og:description" content="Toca a un lado de la pantalla y sopla una brisa de otoño.">
-  <meta property="og:image" content="img/girasol-completo.png">
-  <title>Girasol Dinámico</title>
-  <link rel="icon" type="image/png" href="img/cabeza-de-girasol.png">
-  <link rel="preload" as="image" href="img/girasol-completo.png">
-  <link rel="preload" as="image" href="img/cabeza-de-girasol.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dynamic Sunflower">
+  <meta property="og:description" content="Tap one side of the screen to blow an autumn breeze.">
+  <meta property="og:image" content="img/sunflower-full.png">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Dynamic Sunflower">
+  <meta name="twitter:description" content="Tap one side of the screen to blow an autumn breeze.">
+  <meta name="twitter:image" content="img/sunflower-full.png">
+  <title>Dynamic Sunflower</title>
+  <link rel="icon" type="image/png" href="img/sunflower-head.png">
+  <link rel="preload" as="image" href="img/sunflower-full.png">
+  <link rel="preload" as="image" href="img/sunflower-head.png">
   <link rel="stylesheet" href="css/main.css">
-  <script src="js/girasol.js" defer></script>
+  <script src="js/sunflower.js" defer></script>
 </head>
 <body>
-  <main class="escena" id="escena" aria-label="Girasol animado. Toca a la izquierda o a la derecha para que sople el viento.">
-    <div class="cielo" aria-hidden="true">
-      <div class="sol"></div>
-      <div class="nube nube--1"></div>
-      <div class="nube nube--2"></div>
-      <div class="nube nube--3"></div>
+  <main class="scene" id="scene" aria-label="Animated sunflower. Tap left or right to make the wind blow.">
+    <div class="sky" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="cloud cloud--1"></div>
+      <div class="cloud cloud--2"></div>
+      <div class="cloud cloud--3"></div>
     </div>
 
-    <div class="suelo" aria-hidden="true"></div>
+    <div class="ground" aria-hidden="true"></div>
 
-    <div class="planta" id="planta">
-      <div class="planta__cuerpo">
-        <img class="planta__imagen" src="img/girasol-completo.png" alt="Girasol con tallo y hojas" width="500" height="500" draggable="false">
-        <div class="cabeza">
-          <img class="cabeza__imagen" id="cabeza" src="img/cabeza-de-girasol.png" alt="" width="500" height="500" draggable="false">
+    <div class="plant" id="plant">
+      <div class="plant__body">
+        <img class="plant__image" src="img/sunflower-full.png" alt="Sunflower with stem and leaves" width="500" height="500" draggable="false">
+        <div class="head">
+          <img class="head__image" id="head" src="img/sunflower-head.png" alt="" width="500" height="500" draggable="false">
         </div>
       </div>
     </div>
 
-    <div class="efectos" id="efectos" aria-hidden="true"></div>
+    <div class="effects" id="effects" aria-hidden="true"></div>
 
-    <p class="pista" id="pista">
-      Toca a un lado para que sople el viento<span class="pista__teclas"> · o usa ← →</span>
+    <p class="hint" id="hint">
+      Tap one side to make the wind blow<span class="hint__keys"> · or use ← →</span>
     </p>
   </main>
 </body>

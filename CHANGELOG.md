@@ -1,23 +1,29 @@
-# Cambios
+# Changelog
+
+## Unreleased
+
+- Project translated to English: interface, metadata, documentation and code identifiers.
+- Files renamed: `js/sunflower.js`, `img/sunflower-full.png` and `img/sunflower-head.png`.
+- Open Graph and Twitter metadata completed.
 
 ## 2.0.1 · 2026-12-24
 
-- Acciones actualizadas a Node 24 (checkout v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5).
-- Workflow de GitHub Pages renovado: publica solo los archivos del sitio, comprueba los enlaces locales, admite ejecución manual, no despliega por cambios solo de documentación y cancela despliegues en cola.
-- Código sin comentarios; la explicación de medidas, tamaños y estructura pasa al README.
+- Actions updated to Node 24 (checkout v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5).
+- GitHub Pages workflow renewed: publishes only the site files, checks local links, supports manual runs, skips documentation-only changes and cancels queued deployments.
+- Code without comments; the explanation of measurements, sizes and structure moves to the README.
 
 ## 2.0.0 · 2026-12-24
 
-Reescritura completa con diseño responsive.
+Full rewrite with a responsive design.
 
-- Escena adaptable a cualquier pantalla: móvil vertical y horizontal, tablet y escritorio. Usa la altura visible real del móvil (`dvh`) y las zonas seguras.
-- La cabeza giratoria se coloca con porcentajes medidos en las imágenes y coincide con la del tallo en cualquier tamaño.
-- La planta se mece desde la base del tallo; la cabeza acelera y frena con suavidad en el sentido del viento.
-- Cielo con sol y nubes; suelo con césped.
-- Control por teclado (← →, Espacio, Enter) además de toque y clic, y pista de uso.
-- Respeta «reducir movimiento» del sistema y limita los efectos simultáneos.
-- Código reorganizado y comentado; efectos con la Web Animations API.
+- Scene adapts to any screen: phone in portrait and landscape, tablet and desktop. Uses the real visible mobile height (`dvh`) and safe areas.
+- The spinning head is placed with percentages measured on the images and lines up with the one on the stem at any size.
+- The plant sways from the base of the stem; the head speeds up and slows down smoothly in the wind direction.
+- Sky with a sun and clouds; grassy ground.
+- Keyboard control (← →, Space, Enter) in addition to touch and click, and a usage hint.
+- Respects the system "reduce motion" setting and limits simultaneous effects.
+- Reorganized code; effects with the Web Animations API.
 
 ## 1.0.0
 
-Primera versión: girasol con entrada animada, giro de la cabeza y brisa de otoño al hacer clic.
+First version: sunflower with an animated entrance, spinning head and an autumn breeze on click.
