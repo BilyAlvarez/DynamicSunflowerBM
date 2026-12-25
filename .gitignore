@@ -1,15 +1,11 @@
-# Dependencias y salidas (si en el futuro se añade un paso de build)
 node_modules/
 dist/
 
-# Editores
 .vscode/
 .idea/
 
-# Sistema
 .DS_Store
 Thumbs.db
 
-# Registros y entorno local
 *.log
 .env

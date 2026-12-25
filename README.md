@@ -1,75 +1,75 @@
-# Girasol Dinámico
+# Dynamic Sunflower
 
-Girasol animado con HTML, CSS y JavaScript sin dependencias. Toca a un lado de la pantalla y sopla una brisa de otoño hacia ese lado.
+Animated sunflower built with HTML, CSS and JavaScript, no dependencies. Tap one side of the screen and an autumn breeze blows toward that side.
 
-## Funcionalidades
+## Features
 
-- Entrada animada: crece el suelo, sube la planta y aparece la cabeza.
-- La cabeza gira sin parar; con el viento acelera en el sentido de la ráfaga y vuelve poco a poco a su ritmo.
-- La planta se mece desde la base del tallo.
-- Líneas de viento y partículas hacia el lado tocado; hojas de otoño que caen por ambos lados.
-- Cielo con sol y nubes que cruzan.
-- Responsive en cualquier pantalla: móvil vertical y horizontal, tablet y escritorio. El tamaño se calcula con el lado disponible, usa la altura real del móvil (`dvh`) y respeta las zonas seguras (notch, barra inferior).
-- Control con toque, clic o teclado (← →, Espacio, Enter).
-- Respeta «reducir movimiento» del sistema.
+- Animated entrance: the ground grows, the plant rises and the head appears.
+- The head spins nonstop; with the wind it speeds up in the direction of the gust and slowly returns to its pace.
+- The plant sways from the base of the stem.
+- Wind lines and particles toward the tapped side; autumn leaves falling on both sides.
+- Sky with a sun and drifting clouds.
+- Responsive on any screen: phone in portrait and landscape, tablet and desktop. Sizes are based on the available side, use the real mobile viewport height (`dvh`) and respect safe areas (notch, bottom bar).
+- Touch, click or keyboard control (← →, Space, Enter).
+- Respects the system "reduce motion" setting.
 
-## Estructura
+## Structure
 
 ```text
-index.html        escena (cielo, suelo, planta, capa de efectos)
-css/main.css      diseño, tamaños y animaciones de entrada
-js/girasol.js     viento, giro de la cabeza, partículas y hojas (Web Animations API)
-img/              girasol-completo.png y cabeza-de-girasol.png (500×500, fondo transparente)
-.github/          despliegue en GitHub Pages
-CHANGELOG.md      historial de versiones
+index.html          scene (sky, ground, plant, effects layer)
+css/main.css        layout, sizes and entrance animations
+js/sunflower.js     wind, head spin, particles and leaves (Web Animations API)
+img/                sunflower-full.png and sunflower-head.png (500×500, transparent background)
+.github/            GitHub Pages deployment
+CHANGELOG.md        version history
 ```
 
-### Cómo encaja la cabeza
+### How the head fits
 
-La cabeza que gira se coloca sobre la del tallo con porcentajes medidos en las imágenes (500 × 500 px, fondo transparente), por eso coincide en cualquier tamaño de pantalla:
+The spinning head is placed over the one on the stem using percentages measured on the images (500 × 500 px, transparent background), so it lines up at any screen size:
 
-| Imagen | Medida |
+| Image | Measurement |
 |---|---|
-| `girasol-completo.png` | cabeza centrada en (249.5, 161), 219 px de diámetro; base del tallo en y = 467 (93.4 %) |
-| `cabeza-de-girasol.png` | flor centrada en (249.5, 241), 331 px de diámetro |
+| `sunflower-full.png` | head centered at (249.5, 161), 219 px diameter; stem base at y = 467 (93.4 %) |
+| `sunflower-head.png` | flower centered at (249.5, 241), 331 px diameter |
 
-En `css/main.css`, `.cabeza` ocupa el 68.9 % de la planta (`left: 15.5%`, `top: -1%`) y gira alrededor de `49.9% 48.2%`. La planta se mece desde `50% 93.4%`, la base del tallo.
+In `css/main.css`, `.head` takes 68.9 % of the plant (`left: 15.5%`, `top: -1%`) and spins around `49.9% 48.2%`. The plant sways from `50% 93.4%`, the base of the stem.
 
-### Tamaños
+### Sizes
 
-- `--planta`: lado de la caja de la planta, `min(135vw, 72dvh, 860px)`. El dibujo ocupa el 59 % del ancho de la imagen, así que en vertical la caja puede superar el ancho de la pantalla sin cortar el girasol.
-- `--suelo`: alto del suelo, `clamp(56px, 13dvh, 170px)`.
-- Móvil en horizontal (alto ≤ 500 px): más planta y menos suelo.
+- `--plant-size`: side of the plant box, `min(135vw, 72dvh, 860px)`. The drawing takes 59 % of the image width, so in portrait the box can be wider than the screen without cropping the sunflower.
+- `--ground-height`: ground height, `clamp(56px, 13dvh, 170px)`.
+- Phone in landscape (height ≤ 500 px): bigger plant and less ground.
 
-### Código
+### Code
 
-- `js/girasol.js`: una clase `Girasol`. `rafaga()` coordina el vaivén de la planta, el cambio de velocidad de la cabeza (`playbackRate`, negativo para invertir el sentido) y los efectos. Cada efecto se anima con la Web Animations API y se elimina al terminar, con un tope de 160 simultáneos.
-- La entrada de la escena (suelo, planta, cabeza) es CSS; el giro empieza cuando termina la animación de la cabeza.
+- `js/sunflower.js`: a single `Sunflower` class. `gust()` coordinates the plant sway, the head speed change (`playbackRate`, negative to reverse the direction) and the effects. Each effect is animated with the Web Animations API and removed when it ends, with a cap of 160 at once.
+- The scene entrance (ground, plant, head) is CSS; the spin starts when the head animation ends.
 
-## Ejecutar en local
+## Run locally
 
 ```bash
 npx serve -l 3000 .
 ```
 
-Abre http://localhost:3000. Para verlo en el móvil desde la misma red Wi-Fi, usa la IP del equipo: `http://<ip-del-pc>:3000`.
+Open http://localhost:3000. To view it on a phone on the same Wi-Fi network, use the computer's IP: `http://<pc-ip>:3000`.
 
-## Despliegue
+## Deployment
 
-Sitio publicado: https://bilyalvarez.github.io/DynamicSunflowerBM/
+Live site: https://bilyalvarez.github.io/DynamicSunflowerBM/
 
-El workflow `.github/workflows/deploy.yml` publica en GitHub Pages en cada push a `main` que toque el sitio (los cambios solo de documentación no despliegan). También se puede lanzar a mano desde **Actions → Pages → Run workflow**.
+The `.github/workflows/deploy.yml` workflow publishes to GitHub Pages on every push to `main` that touches the site (documentation-only changes do not deploy). It can also be run manually from **Actions → Pages → Run workflow**.
 
-Qué hace:
+What it does:
 
-1. Copia a `_site/` solo `index.html`, `css/`, `js/` e `img/`.
-2. Comprueba que todos los archivos locales que enlaza `index.html` existen.
-3. Sube el sitio y lo publica.
+1. Copies only `index.html`, `css/`, `js/` and `img/` into `_site/`.
+2. Checks that every local file linked from `index.html` exists.
+3. Uploads and publishes the site.
 
-Configuración necesaria, una sola vez: **Settings → Pages → Build and deployment → Source: GitHub Actions**. En un repositorio privado, GitHub Pages requiere un plan de pago (Pro, Team o Enterprise); con el plan gratuito el repositorio debe ser público.
+One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**. On a private repository, GitHub Pages requires a paid plan (Pro, Team or Enterprise); on the free plan the repository must be public.
 
-Todas las rutas del sitio son relativas, así que funciona igual en `/DynamicSunflowerBM/` que en un dominio propio.
+All site paths are relative, so it works the same under `/DynamicSunflowerBM/` or on a custom domain.
 
-## Créditos
+## Credits
 
-Desarrollado por BMAS-DEV
+Developed by BMAS-DEV
