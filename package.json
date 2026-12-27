@@ -1,0 +1,10 @@
+{
+  "name": "dynamic-sunflower",
+  "private": true,
+  "scripts": {
+    "test": "node --check js/sunflower.js && node --test tests/site.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

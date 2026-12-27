@@ -13,6 +13,12 @@ Animated sunflower built with HTML, CSS and JavaScript, no dependencies. Tap one
 - Touch, click or keyboard control (← →, Space, Enter).
 - Respects the system "reduce motion" setting.
 
+## Checks
+
+With Node.js 24 and Google Chrome installed, run `npm ci` and `npm test`.
+Pull requests to main and pushes to main run the same syntax and browser checks.
+Playwright Core is used only for testing and is excluded from the Pages deployment.
+
 ## Structure
 
 ```text
@@ -20,7 +26,7 @@ index.html          scene (sky, ground, plant, effects layer)
 css/main.css        layout, sizes and entrance animations
 js/sunflower.js     wind, head spin, particles and leaves (Web Animations API)
 img/                sunflower-full.png and sunflower-head.png (500×500, transparent background)
-.github/            GitHub Pages deployment
+.github/            CI and GitHub Pages deployment
 CHANGELOG.md        version history
 ```
 
